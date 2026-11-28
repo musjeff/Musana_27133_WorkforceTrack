@@ -105,7 +105,7 @@ Purpose: written only by triggers in Phase VI: `audit_id` (identity PK), `table_
 | fk_productivity_records_employees | PRODUCTIVITY_RECORDS → EMPLOYEES | NO ACTION | Evaluation history is sensitive and must be removed deliberately, never as a side effect. |
 
 ## 4. Key updates without ON UPDATE CASCADE
-> **Write this paragraph in your own words before you submit** (3–5 lines). Draft: Oracle cannot cascade a changed primary key, so I avoid changing keys. Keys are stable identifiers (EmpID, department code) and anything that changes, such as a name, is stored in a normal column. If a key really must change, I insert a new parent row with the new key, update the child rows to point to it, and then delete the old parent row, all in one transaction. I could also make the foreign key constraint deferrable and update both sides before the commit.
+Oracle does not support ON UPDATE CASCADE, so if a primary key value changes, the child rows are not updated automatically. For this reason I do not use changing values as keys. EmpID and the department code are stable identifiers, and anything that can change, such as a name, is stored in an ordinary column. If a key really must change, I do it in three steps inside one transaction: (1) insert a new parent row with the new key, (2) update the child rows to point to the new key, (3) delete the old parent row. Another option is to make the foreign key DEFERRABLE, so both sides can be updated before the COMMIT.
 
 ## 5. Indexes (stored in `wftrack_idx`)
 | Index | Columns | Why |

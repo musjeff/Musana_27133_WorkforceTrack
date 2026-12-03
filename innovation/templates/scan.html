@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block body %}
+<h1>Scan a badge</h1>
+<p class="sub">Point a USB barcode scanner at an employee badge (it types the number and presses Enter), or type the number. First scan of the day = check-in, second scan = check-out. Each scan calls <code>employee_mgmt.start_day</code> / <code>end_day</code>, so the weekday and holiday rule still applies.</p>
+<form class="card" method="post" id="scanform"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label for="code">Badge code</label>
+<input id="code" name="code" inputmode="numeric" autocomplete="off" autofocus required style="font-size:22px;max-width:300px">
+<button>Record scan</button>
+<span class="note" id="cam-note"></span>
+<div style="margin-top:12px"><button type="button" id="cam" style="background:#555">Use the camera instead</button></div>
+<video id="video" playsinline style="display:none;max-width:360px;margin-top:10px;border-radius:8px"></video></form>
+<p class="note">Print a badge from the Search page ("Open badge"). Camera scanning needs a browser that supports <code>BarcodeDetector</code> (for example Chrome on Android); with a scanner or by typing it works everywhere.</p>
+<script>
+const input = document.getElementById('code'), form = document.getElementById('scanform');
+document.addEventListener('click', () => input.focus());
+document.getElementById('cam').addEventListener('click', async () => {
+  const note = document.getElementById('cam-note');
+  if (!('BarcodeDetector' in window)) { note.textContent = ' Camera scanning is not supported in this browser.'; return; }
+  try {
+    const video = document.getElementById('video');
+    video.srcObject = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}});
+    video.style.display = 'block'; await video.play();
+    const detector = new BarcodeDetector({formats: ['code_128']});
+    const timer = setInterval(async () => {
+      const found = await detector.detect(video);
+      if (found.length) { clearInterval(timer); input.value = found[0].rawValue; form.submit(); }
+    }, 400);
+  } catch (e) { note.textContent = ' Camera not available: ' + e.message; }
+});
+</script>
+{% endblock %}

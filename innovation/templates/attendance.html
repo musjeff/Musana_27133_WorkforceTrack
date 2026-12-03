@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Attendance</h1><p class="sub">Calls <code>employee_mgmt.start_day</code> and <code>employee_mgmt.end_day</code>. The Phase VI trigger still decides if the change is allowed today.</p>
+<div class="two">
+<form class="card" method="post"><h3>Check-in</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="checkin">
+<label>Employee ID</label><input name="employee_id" type="number" required value="1001">
+<label>Date</label><input name="date" type="date" required value="{{ today }}">
+<label>Status</label><select name="status"><option>Present</option><option>Late</option><option>Absent</option></select>
+<button>Record check-in</button></form>
+<form class="card" method="post"><h3>Check-out</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="checkout">
+<label>Employee ID</label><input name="employee_id" type="number" required value="1001">
+<label>Date</label><input name="date" type="date" required value="{{ today }}">
+<label>Check-out time</label><input name="time" type="time" required value="17:00">
+<button>Record check-out</button></form>
+</div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Search employees</h1><p class="sub">Calls <code>search_employees</code>, which uses a bind variable. Try a normal name part, then try <code>' OR '1'='1</code> to see SQL injection fail.</p>
+<form class="card" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Name contains</label><input name="name" value="{{ term }}">
+<label>Sort by</label><select name="order_by"><option>NAME</option><option>EMPLOYEE_ID</option><option>JOB_TITLE</option></select>
+<button>Search</button></form>
+{% if found is not none %}<div class="card"><b>{{ found|length }} employee(s) found</b>
+<table><tr><th>ID</th><th>Name</th><th>Job title</th><th>Badge</th></tr>{% for r in found[:25] %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td><a href="{{ url_for('badge', emp_id=r[0]) }}">Open badge</a></td></tr>{% endfor %}</table>
+{% if found|length > 25 %}<p class="note">Showing the first 25.</p>{% endif %}</div>{% endif %}
+{% endblock %}

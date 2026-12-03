@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Dashboard</h1><p class="sub">Live data from the Oracle PDB, read through the read-only HR account.</p>
+<div class="grid">
+<div class="card kpi"><b>{{ kpi.staff or 0 }}</b><span>Employees</span></div>
+<div class="card kpi"><b>{{ kpi.records or 0 }}</b><span>Attendance records</span></div>
+<div class="card kpi"><b>{{ kpi.completion or 0 }}%</b><span>Tasks completed</span></div>
+<div class="card kpi"><b>{{ kpi.avg_score or 0 }}</b><span>Average productivity score (0-100)</span></div>
+<div class="card kpi"><b>{{ audit.get('ALLOWED', 0) }} / {{ audit.get('DENIED', 0) }}</b><span>Allowed / denied attempts in the audit log</span></div>
+</div>
+<div class="two">
+<div class="card"><h3>Productivity by department</h3><table><tr><th>Department</th><th>Employees</th><th>Average score</th></tr>
+{% for r in prod %}<tr><td>{{ r.dept_name }}</td><td>{{ r.employees }}</td><td><div class="bar"><i style="width:{{ r.avg_score }}%"></i></div>{{ r.avg_score }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Task completion by department</h3><table><tr><th>Department</th><th>Tasks</th><th>Completed</th></tr>
+{% for r in tasks %}<tr><td>{{ r.dept_name }}</td><td>{{ r.total_tasks }}</td><td><div class="bar"><i style="width:{{ r.completion_pct }}%"></i></div>{{ r.completion_pct }}%</td></tr>{% endfor %}</table></div>
+</div>
+<div class="card"><h3>Attendance by department</h3><table><tr><th>Department</th><th>Records</th><th>Late days</th><th>Absent days</th><th>Average hours</th></tr>
+{% for r in att %}<tr><td>{{ r.dept_name }}</td><td>{{ r.records }}</td><td>{{ r.late_days }}</td><td>{{ r.absent_days }}</td><td>{{ r.avg_hours }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

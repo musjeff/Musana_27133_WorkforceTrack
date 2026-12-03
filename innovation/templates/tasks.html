@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Tasks</h1><p class="sub">Calls <code>employee_mgmt.new_task</code> and <code>employee_mgmt.set_task_status</code> (an IN OUT parameter).</p>
+<div class="two">
+<form class="card" method="post"><h3>Assign a task</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="assign">
+<label>Employee ID</label><input name="employee_id" type="number" required value="1001">
+<label>Title</label><input name="title" required maxlength="100">
+<label>Due date</label><input name="due_date" type="date" required value="{{ today }}">
+<button>Assign task</button></form>
+<form class="card" method="post"><h3>Update a task status</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="status">
+<label>Task ID</label><input name="task_id" type="number" required>
+<label>New status</label><select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+<button>Update status</button></form>
+</div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h1>Security check</h1><p class="sub">The app connects as the supervisor account <code>sup1</code>, which has no privilege on any table. These buttons try to bypass the PL/SQL rules, and the database must refuse.</p>
+<div class="two">
+<form class="card" method="post"><h3>Read a table directly</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="test" value="read">
+<p class="note">Runs <code>SELECT COUNT(*) FROM attendance</code> as sup1. Expected: ORA-00942.</p><button>Try it</button></form>
+<form class="card" method="post"><h3>Change a table directly</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="test" value="write">
+<p class="note">Runs a harmless <code>UPDATE attendance ... WHERE 1 = 0</code> as sup1 (it changes nothing even if it were allowed). Expected: ORA-00942.</p><button>Try it</button></form>
+</div>
+<div class="card"><h3>What protects the system</h3><table>
+<tr><td>Rule enforcement</td><td>Triggers deny INSERT, UPDATE and DELETE on weekdays and holidays, whatever tool is used</td></tr>
+<tr><td>Auditing</td><td>Every attempt is logged by an autonomous transaction (the Audit log tab)</td></tr>
+<tr><td>Access control</td><td>sup1 can only call the package; hr1 can only read views</td></tr>
+<tr><td>SQL injection</td><td>Bind variables, a white list for the sort column; CSRF token on every form</td></tr>
+<tr><td>Secrets</td><td>Passwords come from the local .env file, which is not in GitHub</td></tr></table></div>
+{% endblock %}

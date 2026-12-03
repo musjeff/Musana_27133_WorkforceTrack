@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Audit log</h1><p class="sub">Every attempt, allowed or denied, with the database user, read through the read-only HR account.</p>
+<div class="card"><form method="get" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+<div><label>Show</label><select name="result"><option value="">All</option><option {% if result=='ALLOWED' %}selected{% endif %}>ALLOWED</option><option {% if result=='DENIED' %}selected{% endif %}>DENIED</option></select></div>
+<button style="margin-top:0">Filter</button></form></div>
+<div class="two"><div class="card"><h3>Attempts per user</h3><table><tr><th>User</th><th>Result</th><th>Attempts</th></tr>
+{% for r in per_user %}<tr><td>{{ r.changed_by }}</td><td><span class="pill {{ r.result }}">{{ r.result }}</span></td><td>{{ r.n }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h3>Latest 50 attempts</h3><table><tr><th>#</th><th>Time</th><th>User</th><th>Table</th><th>Operation</th><th>Result</th><th>Message</th></tr>
+{% for r in log %}<tr><td>{{ r.audit_id }}</td><td>{{ r.at_time }}</td><td>{{ r.changed_by }}</td><td>{{ r.table_name }}</td><td>{{ r.operation }}</td><td><span class="pill {{ r.result }}">{{ r.result }}</span></td><td class="note">{{ r.message }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

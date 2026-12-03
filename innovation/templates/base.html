@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkforceTrack</title>
+<style>
+:root{--ink:#1d2733;--mute:#5b6b7b;--line:#dfe5ec;--bg:#f4f6f9;--card:#fff;--blue:#1f4e79;--ok:#1b7f4b;--bad:#b3261e;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--blue);color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header b{font-size:18px}nav a{color:#cfe0f1;text-decoration:none;margin-right:16px}nav a:hover{color:#fff}
+main{max-width:1100px;margin:24px auto;padding:0 16px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.kpi b{display:block;font-size:28px}.kpi span{color:var(--mute)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:13px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,select{padding:8px;border:1px solid #c3ccd6;border-radius:6px;width:100%;max-width:340px;font:inherit}
+button{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:9px 16px;margin-top:14px;font:inherit;cursor:pointer}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:12px;border:1px solid}.ok{background:#e8f5ee;border-color:#9fd3b4;color:var(--ok)}
+.denied{background:#fdecea;border-color:#f0b4af;color:var(--bad)}.error{background:#fff4e0;border-color:#f0d39a;color:var(--warn)}
+.bar{background:#e8eef5;border-radius:4px;height:14px;position:relative;min-width:120px}.bar i{display:block;height:14px;border-radius:4px;background:var(--blue)}
+.pill{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}.ALLOWED{background:#e8f5ee;color:var(--ok)}.DENIED{background:#fdecea;color:var(--bad)}
+.note{color:var(--mute);font-size:13px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+</style></head><body>
+<header><b>WorkforceTrack</b><nav>
+<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('attendance') }}">Attendance</a>
+<a href="{{ url_for('tasks') }}">Tasks</a><a href="{{ url_for('evaluation') }}">Evaluation</a>
+<a href="{{ url_for('scan') }}">Scan badge</a><a href="{{ url_for('search') }}">Search</a><a href="{{ url_for('audit') }}">Audit log</a><a href="{{ url_for('security') }}">Security</a>
+</nav><span class="note" style="color:#cfe0f1;margin-left:auto">Today: {{ weekday }} {{ today }}</span></header>
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat, m in messages %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></body></html>

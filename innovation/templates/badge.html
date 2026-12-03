@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<style>@media print{header,.noprint{display:none}body{background:#fff}.card{border:2px solid #000}}</style>
+<h1 class="noprint">Employee badge</h1>
+<div class="card" style="max-width:380px;text-align:center">
+<div class="note">WorkforceTrack</div>
+<h2 style="margin:6px 0 0">{{ p.name }}</h2>
+<div>{{ p.job_title }}</div><div class="note">{{ p.dept_name }}</div>
+<div style="margin:14px 0 4px">{{ code|safe }}</div>
+<b>{{ p.employee_id }}</b></div>
+<button class="noprint" onclick="window.print()">Print badge</button>
+{% endblock %}
